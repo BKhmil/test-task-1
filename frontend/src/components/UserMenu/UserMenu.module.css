@@ -1,0 +1,80 @@
+.container {
+	position: relative;
+}
+
+.trigger {
+	background: var(--bg-tertiary);
+	border: none;
+	border-radius: 50%;
+	width: 2.5rem;
+	height: 2.5rem;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.trigger:hover {
+	background: var(--accent-primary);
+	transform: scale(1.05);
+}
+
+.icon {
+	font-size: 1.25rem;
+}
+
+.menu {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	margin-top: 0.5rem;
+	background: var(--bg-secondary);
+	border: 1px solid var(--border);
+	border-radius: 0.5rem;
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+	min-width: 200px;
+	z-index: 1000;
+	overflow: hidden;
+}
+
+.userInfo {
+	padding: 1rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.username {
+	color: var(--text-primary);
+	font-weight: 600;
+	font-size: 0.875rem;
+}
+
+.divider {
+	height: 1px;
+	background: var(--border);
+	margin: 0.5rem 0;
+}
+
+.menuItem {
+	width: 100%;
+	padding: 0.75rem 1rem;
+	background: none;
+	border: none;
+	color: var(--text-primary);
+	text-align: left;
+	cursor: pointer;
+	font-size: 0.875rem;
+	transition: background-color 0.2s;
+}
+
+.menuItem:hover {
+	background: var(--bg-tertiary);
+}
+
+.menuItem.danger {
+	color: var(--error);
+}
+
+.menuItem.danger:hover {
+	background: rgba(239, 68, 68, 0.1);
+}

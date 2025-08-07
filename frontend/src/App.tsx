@@ -1,18 +1,16 @@
-import { useEffect, useState } from 'react';
+import { Provider } from 'react-redux';
+import { RouterProvider } from 'react-router-dom';
+import './App.css';
+import AuthInit from './components/AuthInit/AuthInit';
+import router from './router';
+import { store } from './store/store';
 
 const App = () => {
-	const [state, setState] = useState<{ message: string }>({ message: '' });
-
-	useEffect(() => {
-		fetch('http://localhost:5000')
-			.then((res) => res.json())
-			.then((data) => setState(data));
-	}, []);
-
 	return (
-		<div>
-			<h1>{state.message || 'Loading...'}</h1>
-		</div>
+		<Provider store={store}>
+			<AuthInit />
+			<RouterProvider router={router} />
+		</Provider>
 	);
 };
 
