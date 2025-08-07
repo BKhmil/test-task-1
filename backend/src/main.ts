@@ -8,7 +8,7 @@ import { apiRouter } from './routers/api.router';
 
 const app = express();
 
-app.use(cors({ origin: 'http://localhost:5173' }));
+app.use(cors({ origin: envConfig.APP_FRONT_URL || 'http://localhost:80' }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -34,12 +34,9 @@ app.listen(envConfig.APP_PORT, async () => {
 
 		await sequelize.sync();
 		console.log('DB synchronized!');
+		console.log(`Server is running on port ${envConfig.APP_PORT}`);
 	} catch (error) {
 		console.error('DB connection error:', error);
 		process.exit(1);
-	} finally {
-		app.listen(envConfig.APP_PORT, () => {
-			console.log(`Server is running on port ${envConfig.APP_PORT}`);
-		});
 	}
 });

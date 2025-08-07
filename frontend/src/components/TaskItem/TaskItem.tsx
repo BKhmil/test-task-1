@@ -55,7 +55,7 @@ const TaskItem: FC<TaskItemProps> = ({ task, onUpdate }) => {
 			return;
 		}
 
-		const result = await updateTask({
+		await updateTask({
 			id: String(task.id),
 			data: {
 				...editData,
